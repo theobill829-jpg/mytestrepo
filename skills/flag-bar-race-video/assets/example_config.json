@@ -1,0 +1,23 @@
+{
+  "title": "Where Moroccans Live",
+  "title_flag": "ma",
+  "subtitle": "1990–2024",
+  "unit": "people",
+  "top_n": 16,
+  "seconds_per_period": 4.4,
+  "end_hold": 5,
+  "entities": {
+    "France": {"flag": "fr"}, "Spain": {"flag": "es"}, "Italy": {"flag": "it"},
+    "Belgium": {"flag": "be"}, "Netherlands": {"flag": "nl"}, "Israel": {"flag": "il"},
+    "Germany": {"flag": "de"}, "Canada": {"flag": "ca"}, "Switzerland": {"flag": "ch"},
+    "Türkiye": {"flag": "tr"}, "Tunisia": {"flag": "tn"}, "Sweden": {"flag": "se"},
+    "Denmark": {"flag": "dk"}, "Norway": {"flag": "no"}, "UAE": {"flag": "ae"},
+    "Libya": {"flag": "ly"}, "Senegal": {"flag": "sn"}, "Ukraine": {"flag": "ua"},
+    "Gibraltar": {"flag": "gi"}
+  },
+  "hero_image": null,
+  "brand_name": "Your Channel",
+  "brand_handle": "@YourChannel",
+  "credit": "",
+  "source": "Source: UN DESA International Migrant Stock 2024 (values approximate)"
+}
