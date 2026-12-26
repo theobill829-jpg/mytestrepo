@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> | TBZ Ads Agency</title>
+<meta name="description" content="<%= locals.role ? `${role.title}. ${t.pay}: ${role.pay}` : t.metaHome %>">
+<% const alt = locals.altPath || path.replace(/^\/(en|nl)/, `/${t.other}`); %>
+<% if (locals.noindex) { %><meta name="robots" content="noindex"><% } else { %>
+<link rel="canonical" href="<%= config.siteUrl + (locals.role ? role.path : path) %>">
+<link rel="alternate" hreflang="<%= lang %>" href="<%= config.siteUrl + (locals.role ? role.path : path) %>">
+<link rel="alternate" hreflang="<%= t.other %>" href="<%= config.siteUrl + alt %>">
+<% } %>
+<meta name="theme-color" content="#5410a0">
+<link rel="preload" href="/assets/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main"><%= t.skip %></a>
+<header class="top"><div class="in">
+  <a href="/<%= lang %>"><img src="/assets/logo.webp" alt="TBZ Ads Agency" height="44"></a>
+  <nav>
+    <a href="/<%= lang %>#roles"><%= t.roles %></a>
+    <a class="wide" href="https://tbzadsagency.nl/<%= lang === 'nl' ? 'nl/' : '' %>"><%= t.agency %></a>
+    <a class="lang" href="<%= alt %>" lang="<%= t.other %>" hreflang="<%= t.other %>" aria-label="<%= t.other === 'nl' ? 'Nederlands' : 'English' %>"><%= t.otherLabel %></a>
+  </nav>
+</div></header>
+<main id="main">

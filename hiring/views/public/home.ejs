@@ -1,0 +1,35 @@
+<%- include('../partials/top') %>
+<section class="hero"><div class="in">
+  <div class="say">
+    <h1><%= everything.length ? t.heroOpen : t.heroEmpty %></h1>
+    <p><%= everything.length ? t.heroOpenText : t.heroEmptyText %></p>
+    <% if (everything.length) { %><a class="btn" href="#roles"><%= t.seeRoles %></a><% } %>
+  </div>
+  <%- include('../partials/building') %>
+</div></section>
+<section class="band" id="roles"><div class="in">
+  <h2><%= t.roles %></h2>
+  <% if (!everything.length) { %><p class="empty"><%= t.noRoles %></p><% } else { %>
+  <form class="filters" action="#roles" method="get">
+    <label><%= t.type %>
+      <select name="type"><option value=""><%= t.all %></option>
+      <% for (const key of ['job', 'freelance', 'internship']) { %><option value="<%= key %>"<%= type === key ? ' selected' : '' %>><%= t[key] %></option><% } %></select></label>
+    <label><%= t.location %>
+      <select name="location"><option value=""><%= t.all %></option>
+      <option value="remote"<%= location === 'remote' ? ' selected' : '' %>><%= t.remote %></option>
+      <% for (const place of locations) { %><option<%= location === place ? ' selected' : '' %>><%= place %></option><% } %></select></label>
+    <button class="btn dark"><%= t.show %></button>
+    <% if (filtered) { %><a href="/<%= lang %>#roles"><%= t.clear %></a><% } %>
+  </form>
+  <% if (!found.length) { %><p class="empty"><%= t.noMatch %></p><% } %>
+  <ul class="roles">
+    <% for (const role of found) { %><li><a href="<%= role.path %>">
+      <h3><%= role.title %></h3>
+      <span><%= t[role.type] %></span>
+      <span><%= [role.location, role.remote && t.remote].filter(Boolean).join(' / ') %></span>
+      <span><%= role.pay %></span>
+    </a></li><% } %>
+  </ul>
+  <% } %>
+</div></section>
+<%- include('../partials/bottom') %>

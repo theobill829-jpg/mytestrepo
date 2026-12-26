@@ -1,0 +1,28 @@
+<%- include('_top') %>
+<p class="crumb"><a href="/admin/roles">All roles</a></p>
+<h1><%= title %></h1>
+<% if (errors.length) { %><div class="alert" role="alert"><b>Not saved yet</b><ul><% for (const e of errors) { %><li><%= e %></li><% } %></ul></div><% } %>
+<form method="post" action="/admin/roles<%= role.id ? `/${role.id}` : '' %>" class="role-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="card grid2">
+    <label>Type<select name="type"><% for (const [k, label] of Object.entries(typeLabels)) { %><option value="<%= k %>"<%= role.type === k ? ' selected' : '' %>><%= label %></option><% } %></select></label>
+    <label>Location<input name="location" maxlength="120" value="<%= role.location %>"></label>
+    <label class="check"><input type="checkbox" name="remote" value="1"<%= role.remote ? ' checked' : '' %>><span>Can be done remotely</span></label>
+  </section>
+  <div class="two even">
+  <% for (const [l, name] of [['en', 'English'], ['nl', 'Dutch']]) { const req = l === 'en' ? ' required' : ''; %>
+  <section class="card"><h2><%= name %></h2><p><%= l === 'en' ? 'Required.' : 'Optional. Anything left empty shows in English.' %></p>
+    <label>Title<input name="title_<%= l %>" maxlength="160"<%= req %> value="<%= role['title_' + l] %>"></label>
+    <label><span>Pay range <small>(for example <%= l === 'en' ? '€2,900 to €3,600 per month' : '€2.900 tot €3.600 per maand' %>)</small></span><input name="pay_<%= l %>" maxlength="160"<%= req %> value="<%= role['pay_' + l] %>"></label>
+    <label><span>The work <small>(start a line with "- " for a list)</small></span><textarea name="work_<%= l %>" rows="8"<%= req %>><%= role['work_' + l] %></textarea></label>
+    <label>What we look for<textarea name="wants_<%= l %>" rows="8"<%= req %>><%= role['wants_' + l] %></textarea></label>
+    <label><span>Question 1 for applicants <small>(optional)</small></span><input name="question1_<%= l %>" maxlength="300" value="<%= role['question1_' + l] %>"></label>
+    <label><span>Question 2 for applicants <small>(optional)</small></span><input name="question2_<%= l %>" maxlength="300" value="<%= role['question2_' + l] %>"></label>
+  </section><% } %></div>
+  <div class="acts">
+    <% if (role.status === 'open') { %><button class="btn dark" name="action" value="save">Save changes</button>
+    <% } else { %><button class="btn dark" name="action" value="save"><%= role.status === 'closed' ? 'Save changes' : 'Save draft' %></button>
+    <button class="btn" name="action" value="publish"><%= role.status === 'closed' ? 'Save and reopen' : 'Publish' %></button><% } %>
+  </div>
+</form>
+<%- include('_bottom') %>

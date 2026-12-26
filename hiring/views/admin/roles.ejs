@@ -1,0 +1,13 @@
+<%- include('_top') %>
+<div class="head"><h1>Roles</h1><a class="btn dark" href="/admin/roles/new">New role</a></div>
+<% if (!list.length) { %><p class="empty">No roles yet. A role stays a draft until you publish it.</p><% } else { %>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Status</th><th class="type">Type</th><th>Applicants</th><th></th></tr></thead><tbody>
+<% for (const r of list) { %><tr>
+  <td><a href="/admin/roles/<%= r.id %>"><%= r.title_en %></a></td>
+  <td><span class="tag <%= r.status %>"><%= r.status[0].toUpperCase() + r.status.slice(1) %></span></td>
+  <td class="type"><%= typeLabels[r.type] %></td>
+  <td><a href="/admin?role=<%= r.id %>"><%= r.applicants %><span class="narrow"> applicant<%= r.applicants === 1 ? '' : 's' %></span><%= Number(r.fresh) ? ` (${r.fresh} new)` : '' %></a></td>
+  <td class="acts"><% if (r.status === 'open') { %><a href="<%= localize(r, 'en').path %>" target="_blank">View</a>
+    <form method="post" action="/admin/roles/<%= r.id %>/close" data-confirm="Close this role? It leaves the public site, and applicants' details are deleted 4 weeks from now (1 year for those who agreed)."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Close</button></form><% } %></td>
+</tr><% } %></tbody></table></div><% } %>
+<%- include('_bottom') %>

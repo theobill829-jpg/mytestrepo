@@ -1,0 +1,41 @@
+<%- include('../partials/top') %>
+<%
+const bad = (key) => errors[key] ? ` aria-invalid="true" aria-describedby="${key}-error"` : '';
+const why = (key) => errors[key] ? `<span class="error" id="${key}-error">${t.errors[errors[key]]}</span>` : '';
+const failed = Object.keys(errors).length > 0;
+%>
+<section class="hero slim"><div class="in">
+  <a class="back" href="/<%= lang %>#roles"><%= t.backToRoles %></a>
+  <h1><%= role.title %></h1>
+  <p class="facts"><span><%= t[role.type] %></span><span><%= [role.location, role.remote && t.remote].filter(Boolean).join(' / ') %></span><span><%= role.pay %></span></p>
+  <% if (role.status === 'open') { %><a class="btn" href="#apply"><%= t.apply %></a><% } %>
+</div></section>
+<div class="in band role">
+  <article>
+    <h2><%= t.work %></h2><%- richText(role.work) %>
+    <h2><%= t.wants %></h2><%- richText(role.wants) %>
+    <h2><%= t.pay %></h2><p><%= role.pay %></p>
+  </article>
+  <% if (role.status === 'closed') { %>
+  <div class="card"><h2><%= t.closedTitle %></h2><p><%= t.closedText %></p><a class="btn dark" href="/<%= lang %>#roles"><%= t.seeRoles %></a></div>
+  <% } else { %>
+  <form class="card" id="apply" method="post" action="<%= role.path %>#apply" enctype="multipart/form-data" novalidate data-sending="<%= t.sending %>">
+    <h2><%= t.apply %></h2><p><%= t.applyLead %></p>
+    <% if (failed) { %><div class="alert" role="alert"><b><%= t.errorTitle %></b><br><%= t.errorText %></div><% } %>
+    <input type="hidden" name="submission_key" value="<%= key %>">
+    <div class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label><%= t.name %><input name="name" autocomplete="name" required value="<%= values.name %>"<%- bad('name') %>><%- why('name') %></label>
+    <label><%= t.email %><input name="email" type="email" autocomplete="email" required value="<%= values.email %>"<%- bad('email') %>><%- why('email') %></label>
+    <label><%= t.phone %><input name="phone" type="tel" autocomplete="tel" required value="<%= values.phone %>"<%- bad('phone') %>><%- why('phone') %></label>
+    <label><span><%= t.portfolio %> <small>(<%= t.optional %>)</small></span><input name="portfolio" inputmode="url" autocomplete="url" value="<%= values.portfolio %>"<%- bad('portfolio') %>><%- why('portfolio') %></label>
+    <label><span><%= t.cv %> <small>(<%= t.cvHint %>)</small></span><input name="cv" type="file" accept=".pdf,.doc,.docx" required<%- bad('cv') %>><%- why('cv') %></label>
+    <% role.questions.forEach((question, i) => { if (question) { const field = `answer${i + 1}`; %>
+    <label><%= question %><textarea name="<%= field %>" rows="4" maxlength="3000" required<%- bad(field) %>><%= values[field] %></textarea><%- why(field) %></label>
+    <% } }) %>
+    <label class="check"><input type="checkbox" name="consent" value="1" required<%= values.consent ? ' checked' : '' %><%- bad('consent') %>><span><%= t.consent %> <a href="/<%= lang %>/privacy" target="_blank"><%= t.privacyLink %></a><%- why('consent') %></span></label>
+    <label class="check"><input type="checkbox" name="keep_year" value="1"<%= values.keep_year ? ' checked' : '' %>><span><%= t.keepYear %></span></label>
+    <button class="btn dark"><%= t.send %></button>
+  </form>
+  <% } %>
+</div>
+<%- include('../partials/bottom') %>

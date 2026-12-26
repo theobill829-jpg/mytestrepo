@@ -29,16 +29,16 @@ bcryptjs, helmet, express-rate-limit; `node:test` against a real MySQL/MariaDB.
 5. A role without Dutch text shows English on `/nl`, not blanks.
 
 ## Tasks
-- [ ] 1. `src/config.js`, `src/db.js` (`createPool`, `migrate`), `src/roles.js`,
+- [x] 1. `src/config.js`, `src/db.js` (`createPool`, `migrate`), `src/roles.js`,
       `src/applications.js`, `src/retention.js` (`purge(pool)`).
       Tests: purge deletes at 28 days, and at 1 year for those who agreed;
       keeps open roles' applicants; reopening clears the clock.
-- [ ] 2. Public pages: `src/i18n.js`, `src/routes/public.js`, views, styling.
+- [x] 2. Public pages: `src/i18n.js`, `src/routes/public.js`, views, styling.
       Tests: drafts are 404; filters by type, location, remote; Dutch fallback.
-- [ ] 3. Applying: validation, CV checks, confirmation email (`src/mail.js`).
+- [x] 3. Applying: validation, CV checks, confirmation email (`src/mail.js`).
       Tests: consent required; Review Focus 1 to 4.
-- [ ] 4. Private area: `src/auth.js`, `src/routes/admin.js`, board, notes,
+- [x] 4. Private area: `src/auth.js`, `src/routes/admin.js`, board, notes,
       templates, CV download, delete applicant, change password.
       Tests: every admin page needs login; POST needs the CSRF token; CV is
       unreachable without login; stage moves; message sent and recorded.
-- [ ] 5. Look at every page on desktop and phone in a browser; README.
+- [x] 5. Look at every page on desktop and phone in a browser; README.

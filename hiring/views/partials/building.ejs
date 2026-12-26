@@ -1,0 +1,13 @@
+<%# Each lit window is one open role, scattered so neighbours do not clump. %>
+<% const lit = new Map(everything.slice(0, 30).map((role, i) => [(i * 13 + 8) % 30, role])); %>
+<svg class="building" viewBox="0 0 520 560" role="img" aria-label="<%= t.building %>">
+  <path fill="#43098a" d="M0 560V400h70v-60h80v220zM380 560V310h70v70h70v180z"/>
+  <circle cx="440" cy="120" r="38" fill="#fff3a6"/>
+  <path fill="#2b0757" d="M90 90h340v470H90z"/><path fill="#fff" d="M74 74h372v18H74z"/>
+  <% for (let i = 0; i < 30; i++) { const x = 118 + (i % 6) * 50, y = 122 + Math.floor(i / 6) * 66, role = lit.get(i); %>
+    <% if (role) { %><a href="<%= role.path %>" tabindex="-1"><title><%= role.title %></title><rect class="lit" x="<%= x %>" y="<%= y %>" width="34" height="44"/></a>
+    <% } else { %><rect class="dark" x="<%= x %>" y="<%= y %>" width="34" height="44"/><% } %>
+  <% } %>
+  <path fill="<%= everything.length ? '#ffe03b' : '#43098a' %>" d="M212 466h96l14 22H198z"/>
+  <path fill="<%= everything.length ? '#fff3a6' : '#3a0b73' %>" d="M218 488h40v72h-40zM262 488h40v72h-40z"/>
+</svg>

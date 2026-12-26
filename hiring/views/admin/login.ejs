@@ -1,0 +1,9 @@
+<%- include('_top') %>
+<form class="card small" method="post" action="/admin/login">
+  <h1>Log in</h1>
+  <% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+  <label>Email<input name="email" type="email" autocomplete="username" required value="<%= email %>"></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn dark">Log in</button>
+</form>
+<%- include('_bottom') %>

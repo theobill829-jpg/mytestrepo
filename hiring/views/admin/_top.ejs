@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="csrf" content="<%= csrf %>">
+<title><%= title %> | TBZ hiring</title>
+<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+</head>
+<body class="admin">
+<header class="top"><div class="in">
+  <a href="/admin"><img src="/assets/logo.webp" alt="TBZ Ads Agency" height="36"></a>
+  <% if (user) { %><nav>
+    <a href="/admin">Applicants</a><a href="/admin/roles">Roles</a><a class="wide" href="/en" target="_blank">Public site</a><a class="wide" href="/admin/password">Password</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lang">Log out</button></form>
+  </nav><% } %>
+</div></header>
+<main class="in" id="main">
+<% if (user && !mailReady) { %><p class="alert">Email is not set up yet. Applicants get no confirmation, and you cannot send messages from here.</p><% } %>
+<% if (done) { %><p class="done" role="status"><%= done %></p><% } %>

@@ -1,0 +1,23 @@
+<%- include('_top') %>
+<div class="head"><h1>Applicants</h1>
+  <form class="filters" method="get" data-autosubmit><label>Role
+    <select name="role"><option value="">All roles</option>
+    <% for (const r of allRoles) { if (r.status !== 'draft') { %><option value="<%= r.id %>"<%= r.id === roleId ? ' selected' : '' %>><%= r.title_en %><%= r.status === 'closed' ? ' (closed)' : '' %></option><% } } %></select></label>
+    <button class="btn dark">Show</button></form></div>
+<% if (!list.length) { %><p class="empty"><%= allRoles.some((r) => r.status === 'open') ? 'No applicants yet.' : 'No applicants yet. Publish a role and they will show up here.' %></p>
+<% if (!allRoles.length) { %><a class="btn dark" href="/admin/roles/new">Create a role</a><% } } else { %>
+<div class="board">
+  <% for (const stage of stages) { const cards = list.filter((a) => a.stage === stage); %>
+  <section data-stage="<%= stage %>"><h2><%= stageLabels[stage] %> <span class="count"><%= cards.length %></span></h2>
+    <div class="cards">
+    <% for (const a of cards) { %><article draggable="true" data-id="<%= a.id %>">
+      <a href="/admin/applications/<%= a.id %>" draggable="false"><%= a.name %></a>
+      <p><%= a.role_title %></p><p><time datetime="<%= a.created_at.toISOString() %>"><%= date(a.created_at) %></time></p>
+      <select aria-label="Stage for <%= a.name %>"><% for (const s of stages) { %><option value="<%= s %>"<%= s === stage ? ' selected' : '' %>><%= stageLabels[s] %></option><% } %></select>
+    </article><% } %>
+    </div></section>
+  <% } %>
+</div>
+<p id="board-status" role="status"></p>
+<% } %>
+<%- include('_bottom') %>

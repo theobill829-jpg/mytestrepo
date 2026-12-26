@@ -1,0 +1,34 @@
+<%- include('../partials/top') %>
+<section class="hero slim"><div class="in"><h1><%= t.privacy %></h1></div></section>
+<div class="in band"><article class="read">
+<% if (lang === 'nl') { %>
+<p>TBZ Ads Agency gebruikt wat je hier instuurt alleen om je sollicitatie te behandelen.</p>
+<h2>Wat we bewaren</h2>
+<p>Je naam, e-mailadres, telefoonnummer, portfoliolink, cv en antwoorden. Ook onze notities over je sollicitatie en de mails die we je vanaf deze site sturen.</p>
+<h2>Waarom</h2>
+<p>Omdat je ons daar toestemming voor geeft als je solliciteert. Die toestemming kun je altijd intrekken.</p>
+<h2>Wie het ziet</h2>
+<p>Alleen de mensen bij TBZ Ads Agency die over de vacature gaan. Je cv staat niet openbaar. Onze hostingprovider, Hostinger, slaat de gegevens voor ons op.</p>
+<h2>Hoe lang</h2>
+<p>We verwijderen je gegevens 4 weken nadat de vacature sluit. Heb je ermee ingestemd dat we ze langer bewaren, dan verwijderen we ze na 1 jaar.</p>
+<h2>Je rechten</h2>
+<p>Je kunt je gegevens inzien, laten verbeteren of laten verwijderen. Mail <a href="mailto:<%= config.contactEmail %>"><%= config.contactEmail %></a>. Je kunt ook een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>.</p>
+<h2>Cookies</h2>
+<p>Bezoekers en sollicitanten krijgen op deze site geen cookies.</p>
+<% } else { %>
+<p>TBZ Ads Agency uses what you send here only to handle your application.</p>
+<h2>What we keep</h2>
+<p>Your name, email address, phone number, portfolio link, CV and answers. Also our notes on your application and the emails we send you from this site.</p>
+<h2>Why</h2>
+<p>Because you agree to it when you apply. You can withdraw that agreement at any time.</p>
+<h2>Who sees it</h2>
+<p>Only the people at TBZ Ads Agency who are hiring for the role. Your CV is never public. Our hosting provider, Hostinger, stores the data for us.</p>
+<h2>How long</h2>
+<p>We delete your details 4 weeks after the role closes. If you agreed that we may keep them longer, we delete them after 1 year.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete your details. Email <a href="mailto:<%= config.contactEmail %>"><%= config.contactEmail %></a>. You can also complain to the Dutch data protection authority, the <a href="https://www.autoriteitpersoonsgegevens.nl/en">Autoriteit Persoonsgegevens</a>.</p>
+<h2>Cookies</h2>
+<p>Visitors and applicants get no cookies on this site.</p>
+<% } %>
+</article></div>
+<%- include('../partials/bottom') %>

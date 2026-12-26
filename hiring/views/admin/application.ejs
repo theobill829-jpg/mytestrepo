@@ -1,0 +1,46 @@
+<%- include('_top') %>
+<% const a = application; const field = `<input type="hidden" name="_csrf" value="${csrf}">`; %>
+<p class="crumb"><a href="/admin">All applicants</a></p>
+<div class="head"><div><h1><%= a.name %></h1><p><%= a.role_title %>, applied <%= date(a.created_at) %> in <%= a.lang === 'nl' ? 'Dutch' : 'English' %></p></div>
+  <form class="filters" method="post" action="/admin/applications/<%= a.id %>/stage" data-autosubmit><%- field %>
+    <label>Stage<select name="stage"><% for (const s of stages) { %><option value="<%= s %>"<%= s === a.stage ? ' selected' : '' %>><%= stageLabels[s] %></option><% } %></select></label>
+    <button class="btn dark">Move</button></form></div>
+<div class="two">
+  <div>
+    <section class="card">
+      <h2>Details</h2>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:<%= a.email %>"><%= a.email %></a></dd>
+        <dt>Phone</dt><dd><a href="tel:<%= a.phone.replace(/[^+\d]/g, '') %>"><%= a.phone %></a></dd>
+        <% if (a.portfolio) { %><dt>Portfolio</dt><dd><a href="<%= a.portfolio %>" target="_blank" rel="noopener noreferrer nofollow"><%= a.portfolio %></a></dd><% } %>
+        <dt>CV</dt><dd><%= a.cv_filename %></dd>
+      </dl>
+      <a class="btn dark" href="/admin/applications/<%= a.id %>/cv" target="_blank">Open CV</a>
+      <% for (const n of [1, 2]) { if (a[`question${n}`]) { %><h3><%= a[`question${n}`] %></h3><p class="pre"><%= a[`answer${n}`] %></p><% } } %>
+    </section>
+    <section class="card">
+      <h2>Notes</h2><p>Only your team sees these.</p>
+      <form method="post" action="/admin/applications/<%= a.id %>/notes"><%- field %><label>New note<textarea name="body" rows="3" required></textarea></label><button class="btn dark">Add note</button></form>
+      <% for (const n of notes) { %><div class="entry"><p class="pre"><%= n.body %></p><small><%= n.author %>, <%= date(n.created_at) %></small></div><% } %>
+    </section>
+  </div>
+  <div>
+    <section class="card" id="email">
+      <h2>Email <%= a.name %></h2>
+      <% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+      <form method="post" action="/admin/applications/<%= a.id %>/messages#email"><%- field %>
+        <label>Start from<select id="template"><option value="">An empty message</option>
+          <% for (const tpl of templates) { %><option value="<%= tpl.key %>" data-subject="<%= tpl.subject %>" data-body="<%= tpl.body %>"><%= tpl.label %></option><% } %></select></label>
+        <label>Subject<input name="subject" maxlength="250" required value="<%= draft.subject %>"></label>
+        <label>Message<textarea name="body" rows="12" required><%= draft.body %></textarea></label>
+        <button class="btn dark">Send email</button></form>
+      <% for (const m of messages) { %><details class="entry"><summary><b><%= m.subject %></b> <small>sent <%= date(m.created_at) %> by <%= m.author %></small></summary><p class="pre"><%= m.body %></p></details><% } %>
+    </section>
+    <section class="card">
+      <h2>Privacy</h2>
+      <p><% if (deleteOn) { %>These details are deleted automatically on <b><%= date(deleteOn) %></b>.<% } else { %>These details are deleted automatically <%= a.keep_year ? '1 year' : '4 weeks' %> after you close the role.<% } %></p>
+      <form method="post" action="/admin/applications/<%= a.id %>/delete" data-confirm="Delete <%= a.name %>, including the CV, notes and messages? You cannot undo this."><%- field %><button class="btn warn">Delete applicant</button></form>
+    </section>
+  </div>
+</div>
+<%- include('_bottom') %>
