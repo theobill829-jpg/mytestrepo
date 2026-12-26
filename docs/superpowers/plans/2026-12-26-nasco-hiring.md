@@ -30,4 +30,4 @@
 - [x] 2. `includes/access.php`: role, capability, hiring-only admin, staff check. Tests: unit.php.
 - [x] 3. `includes/mail.php`, `includes/frontend.php`, `assets/hiring.css`: careers page, form, confirmation, emails. Tests: `nasco-hiring-tests/e2e.js`.
 - [x] 4. `includes/admin-*.php`, `assets/admin.css`: applicants, applicant page, jobs, settings, CSV. Tests: e2e.js.
-- [ ] 5. Review on desktop and phone, package zip, ask the owner before going live.
+- [x] 5. Review on desktop and phone, package zip, ask the owner before going live.
