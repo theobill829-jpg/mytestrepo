@@ -1,0 +1,29 @@
+/* Nasco Hiring – wp-admin */
+.nhr-admin .nhr-filter { clear: both; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.nhr-admin .nhr-filter input[type=search] { width: 280px; max-width: 100%; }
+.nhr-admin .nhr-table td { vertical-align: middle; overflow-wrap: anywhere; }
+.nhr-stage { display: inline-block; padding: 2px 10px; border-radius: 3px; background: #e5e7ea; color: #2c3338; white-space: nowrap; }
+.nhr-stage-new { background: #dbe9f9; color: #0a3d75; }
+.nhr-stage-shortlisted { background: #fbeccb; color: #6b4300; }
+.nhr-stage-interview { background: #ebe2f7; color: #4a2380; }
+.nhr-stage-hired { background: #d9f0dd; color: #14521f; }
+.nhr-admin .nhr-sub { margin: 4px 0 14px; font-size: 14px; }
+.nhr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nhr-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; max-width: 1100px; }
+.nhr-panel { background: #fff; border: 1px solid #c3c4c7; padding: 16px 20px; margin-bottom: 20px; overflow-wrap: anywhere; }
+.nhr-panel h2 { margin: 0 0 12px; }
+.nhr-panel dt { color: #50575e; }
+.nhr-panel dd { margin: 2px 0 14px; font-size: 14px; }
+.nhr-stage-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.nhr-note { border-top: 1px solid #dcdcde; padding: 10px 0; }
+.nhr-note p { margin: 0 0 4px; }
+.nhr-note small { color: #50575e; }
+.nhr-row-actions form { display: inline; margin-left: 12px; }
+@media (max-width: 782px) {
+	.nhr-cols { grid-template-columns: 1fr; }
+	.nhr-table thead { display: none; }
+	.nhr-table tr, .nhr-table td { display: block; }
+	.nhr-table td[data-label]::before { content: attr(data-label) ": "; color: #50575e; }
+	.nhr-table td { padding: 4px 12px; }
+	.nhr-table tr { padding: 8px 0; }
+}
