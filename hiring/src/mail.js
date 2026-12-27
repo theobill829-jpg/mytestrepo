@@ -2,7 +2,7 @@ const nodemailer = require('nodemailer');
 
 function createMailer(mail) {
   if (!mail.host || !mail.from) {
-    return { ready: false, send: async () => { throw new Error('Email is not set up yet'); } };
+    return { ready: false, verify: async () => {}, send: async () => { throw new Error('Email is not set up yet'); } };
   }
   const transport = nodemailer.createTransport({
     host: mail.host, port: mail.port, secure: mail.port === 465, requireTLS: mail.port !== 465,
@@ -11,6 +11,7 @@ function createMailer(mail) {
   });
   return {
     ready: true,
+    verify: () => transport.verify(),
     send: ({ to, subject, text, replyTo }) => transport.sendMail({
       from: { name: 'TBZ Ads Agency', address: mail.from }, to: { name: '', address: to }, replyTo, subject, text,
     }),

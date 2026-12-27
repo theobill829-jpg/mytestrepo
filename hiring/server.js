@@ -18,7 +18,14 @@ async function main() {
   await cleanUp();
   setInterval(cleanUp, HOUR).unref();
 
-  const app = createApp({ pool, mailer: createMailer(config.mail), config });
+  const mailer = createMailer(config.mail);
+  if (mailer.ready) {
+    mailer.verify()
+      .then(() => console.log('Email: logged in to the mail server'))
+      .catch((err) => console.error('Email: could not log in to the mail server:', err.message));
+  }
+
+  const app = createApp({ pool, mailer, config });
   app.listen(config.port, () => console.log(`TBZ hiring is running on port ${config.port}`));
 }
 

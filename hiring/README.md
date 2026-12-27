@@ -25,6 +25,9 @@ They wipe the database they use, so give them one with "test" in its name:
   people who agreed. This runs at start and every hour while the app is running.
   Hostinger pauses the app when nobody visits, so a daily cron job on the hosting
   account opens `/admin/login` at 03:41 to start it. Keep that job.
+- Email goes out from the address in `SMTP_USER`. At every start the app logs whether
+  it could log in to the mail server. If that mailbox's password changes, update
+  `SMTP_PASSWORD` too.
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD` only create the first login. Change the
   password at `/admin/password` afterwards.
 - Entry file for hosting: `server.js`. There is no build step.
